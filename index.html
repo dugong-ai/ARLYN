@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Portfolio - Professional Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0315;
+            --bg-secondary: #1a0a2e;
+            --purple-900: #581c87;
+            --purple-800: #7c3aed;
+            --purple-700: #9333ea;
+            --purple-600: #a855f7;
+            --purple-500: #c084fc;
+            --purple-400: #e879f9;
+            --purple-300: #f3e8ff;
+            --gold-accent: #fbbf24;
+            --white: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===========================================
+           HERO SECTION - ELEGANT COVER
+        =========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(ellipse at top left, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.05) rotate(1deg); }
+            66% { transform: scale(0.98) rotate(-1deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-profile {
+            position: relative;
+        }
+
+        .profile-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(168, 85, 247, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 1rem;
+        }
+
+        .profile-circle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(168, 85, 247, 0.1) 90deg, transparent 180deg);
+            animation: rotate 8s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.05);
+            border-color: var(--purple-600);
+            box-shadow: 0 30px 80px rgba(168, 85, 247, 0.3);
+        }
+
+        .profile-circle img {
+            width: 85%;
+            height: 85%;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 2;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-400) 0%, var(--white) 50%, var(--purple-600) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--purple-300);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        /* UPDATED: Portfolio subtitle styling - WHITE COLOR */
+        .portfolio-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--white);
+            font-weight: 500;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* MODIFIED: Wider Contact Layout */
+        .contact-container {
+            display: flex;
+            flex-direction: row;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            max-width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 1.8rem 2.2rem;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            text-align: left;
+            min-width: 320px;
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple-600), var(--gold-accent), var(--purple-600));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .contact-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px rgba(168, 85, 247, 0.25);
+            border-color: var(--purple-600);
+        }
+
+        .contact-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.3);
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-text h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--white);
+            line-height: 1.3;
+            word-break: break-word;
+            hyphens: auto;
+        }
+
+        .contact-text p {
+            font-size: 0.88rem;
+            color: var(--purple-300);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ===========================================
+           MAIN NAVIGATION
+        =========================================== */
+        .main-nav {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .nav-toggle {
+            width: 64px;
+            height: 64px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle:hover {
+            border-color: var(--purple-600);
+            box-shadow: 0 16px 40px rgba(168, 85, 247, 0.3);
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 80px;
+            right: 0;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1);
+        }
+
+        .nav-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1rem 0;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple-400);
+        }
+
+        /* ===========================================
+           SECTIONS
+        =========================================== */
+        .section {
+            padding: 120px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--purple-300) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple-600), var(--gold-accent));
+            border-radius: 2px;
+        }
+
+        /* ===========================================
+           TABLE OF CONTENTS - NOW CLICKABLE
+        =========================================== */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .toc-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple-600), var(--gold-accent), var(--purple-600));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .toc-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .toc-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 40px 80px rgba(168, 85, 247, 0.25);
+            border-color: var(--purple-600);
+        }
+
+        .toc-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--purple-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .toc-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .toc-desc {
+            color: var(--purple-300);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           ARTIST STATEMENT
+        =========================================== */
+        .statement-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 32px;
+            padding: 5rem 4rem;
+            text-align: center;
+        }
+
+        .statement-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--purple-300);
+            max-width: 750px;
+            margin: 0 auto 2rem;
+        }
+
+        /* ===========================================
+           PORTFOLIO GALLERY - FIXED & CLICKABLE
+        =========================================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(168, 85, 247, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            border-color: var(--purple-400);
+            box-shadow: 0 24px 60px rgba(168, 85, 247, 0.3);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.95), rgba(168, 85, 247, 0.9));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 2rem;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .portfolio-desc {
+            text-align: center;
+            color: var(--purple-300);
+            padding: 0 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* ===========================================
+           LIGHTBOX MODAL - NEW FEATURE
+        =========================================== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 3, 21, 0.95);
+            backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(168, 85, 247, 0.4);
+            animation: lightboxSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+        }
+
+        @keyframes lightboxSlideIn {
+            from {
+                transform: scale(0.8) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 3, 21, 0.9));
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-info {
+            transform: translateY(0);
+        }
+
+        .lightbox-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .lightbox-desc {
+            color: var(--purple-300);
+            font-size: 1rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .lightbox-close:hover {
+            background: var(--purple-600);
+            border-color: var(--purple-400);
+            transform: scale(1.1);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--purple-600);
+            border-color: var(--purple-400);
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev { left: 2rem; }
+        .lightbox-next { right: 2rem; }
+
+        /* ===========================================
+           RESPONSIVE
+        =========================================== */
+        @media (max-width: 768px) {
+            .main-nav {
+                top: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            /* MODIFIED: Mobile responsive for wider contacts */
+            .contact-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-item {
+                flex-direction: row;
+                text-align: left;
+                gap: 1.2rem;
+                padding: 1.8rem 2rem;
+                min-width: auto;
+                max-width: none;
+                flex: none;
+                width: 100%;
+            }
+
+            .profile-circle {
+                width: 160px;
+                height: 160px;
+            }
+
+            .lightbox-nav {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+            }
+
+            .lightbox-prev { left: 1rem; }
+            .lightbox-next { right: 1rem; }
+            
+            .lightbox-close {
+                top: 1rem;
+                right: 1rem;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        /* ===========================================
+           ANIMATIONS
+        =========================================== */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger {
+            transition-delay: calc(0.1s * var(--order));
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-toggle" onclick="toggleNav()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#cover"><i class="fas fa-home"></i> Cover</a></li>
+            <li><a href="#toc"><i class="fas fa-list"></i> Contents</a></li>
+            <li><a href="#statement"><i class="fas fa-user-artist-brush"></i> Statement</a></li>
+            <li><a href="#portfolio"><i class="fas fa-images"></i> Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevPortfolio()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" onclick="nextPortfolio()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-info">
+                <h3 class="lightbox-title" id="lightbox-title"></h3>
+                <p class="lightbox-desc" id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Cover -->
+    <section id="cover" class="hero fade-in-up">
+        <div class="hero-content">
+            <div class="hero-profile fade-in-up stagger" style="--order: 1;">
+                <div class="profile-circle">
+                    <!-- FIXED: Your formal attire photo (attire.jpg) -->
+                    <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685071221_1264051505939981_140552679067263060_n.jpg" alt="Profile Photo">
+                </div>
+            </div>
+            <div class="fade-in-up stagger" style="--order: 2;">
+                <h1 class="hero-title">ARLYN B. FAUSTINO</h1>
+                <p class="hero-subtitle">BS Information Technology<br>Block C • 2024-2025</p>
+                <p class="portfolio-subtitle">Reading Visual Art Portfolio</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-item fade-in-up stagger" style="--order: 3;">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>arlyfaustino42@gmail.com</h3>
+                        <p>My gmail</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in-up stagger" style="--order: 4;">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>+63 991 145 2653</h3>
+                        <p>My Number</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in-up stagger" style="--order: 5;">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Binalonan, Pangasinan</h3>
+                        <p>Location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents - NOW FULLY CLICKABLE -->
+    <section id="toc" class="section">
+        <div class="section-header">
+            <h2 class="section-title fade-in-up">Table of Contents</h2>
+        </div>
+        <div class="toc-grid">
+            <div class="toc-card fade-in-up stagger" style="--order: 1;" onclick="scrollToSection('statement')">
+                <div class="toc-number">01</div>
+                <h3 class="toc-title">Artist Statement</h3>
+                <p class="toc-desc">My creative philosophy and artistic journey in 180 words</p>
+            </div>
+            <div class="toc-card fade-in-up stagger" style="--order: 2;" onclick="scrollToSection('portfolio')">
+                <div class="toc-number">02</div>
+                <h3 class="toc-title">Module Outputs</h3>
+                <p class="toc-desc">Complete showcase of all 10 required modules with high-quality visuals</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artist Statement -->
+    <section id="statement" class="section">
+        <div class="statement-container fade-in-up">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Artist Statement</h2>
+            <div class="statement-text">
+                My artistic work explores the connection between everyday digital experiences and personal identity. I combine elements from social media, design, and visual storytelling to create compositions that reflect modern life. Through both traditional and digital media, I focus on clarity, balance, and meaningful visual communication.<br><br>
+                
+                Each piece in this portfolio shows my growth in technique and creativity—from basic observations to more refined and conceptual designs. I value experimentation, attention to detail, and continuous improvement in my process<br><br>
+                
+                This portfolio represents not only my skills but also my perspective as a student navigating art in a digital world.
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery - FIXED TO 10 MODULES -->
+    <section id="portfolio" class="section">
+        <div class="section-header">
+            <h2 class="section-title fade-in-up">Module Outputs</h2>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in-up stagger" style="--order: 1;" data-index="0" onclick="openPortfolio(0)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/690896744_819720047459885_4883597302427058591_n.jpg" alt="Module 1">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 1: Digital Collage</h3>
+                    <p class="portfolio-desc">This digital collage serves as a visual exploration of a daily digital environment, synthesized through the lens of visual literacy and core design principles. The composition utilizes 10 distinct visual elements to represent the intersection of personal identity and the most frequently utilized digital platforms.</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 2;" data-index="1" onclick="openPortfolio(1)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/681365056_2919613948376457_3466784727761617494_n.jpg" alt="Module 2">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 2: Observational Drawing</h3>
+                    <p class="portfolio-desc">This is a pencil sketch depicting a curated arrangement of modern personal devices and items. The composition is focused on form and subtle tonal shading to capture a clean, minimal aesthetic</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 3;" data-index="2" onclick="openPortfolio(2)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684740659_2207767593094618_4495315289136649674_n.jpg" alt="Module 3">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 3: Abstract Composition</h3>
+                    <p class="portfolio-desc">This digital graphic piece explores the relationship between color theory and geometric harmony. The composition is built around a central focal point, utilizing a palette of muted grays, teals, and a singular pop of warm orange to create a balanced, modern aesthetic. </p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 4;" data-index="3" onclick="openPortfolio(3)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684432733_927870783399099_5901408210702285529_n.jpg" alt="Module 4">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 4: Transformation Series</h3>
+                    <p class="portfolio-desc"> three distinct levels of artistic representation. By using a fish as the central motif, this piece highlights the transition from literal observation to pure geometric form. </p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 5;" data-index="4" onclick="openPortfolio(4)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685145494_1395213772641847_7971740303800104267_n.jpg" alt="Module 5">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 5: Filipino Patterns</h3>
+                    <p class="portfolio-desc">This creative work explores the intersection of traditional script and modern typographic elements, framed within a geometric border. The piece emphasizes cultural heritage through the use of indigenous lettering while maintaining a balanced, organized layout. Module 5</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 6;" data-index="5" onclick="openPortfolio(5)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685704681_1557790366066180_3191082616446860079_n.jpg" alt="Module 6-7">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 6-7: Drawing/Painting</h3>
+                    <p class="portfolio-desc">This graphite pencil drawing is a classic still life study that explores spatial depth, volume, and the interaction of light on organic forms. The composition focuses on a bowl of fruit set within a domestic environment, demonstrating foundational skills in observational drawing.</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 7;" data-index="6" onclick="openPortfolio(6)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684871061_1259178316378732_6710282161475822807_n.png" alt="Module 8">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 8: Digital Poster</h3>
+                    <p class="portfolio-desc">is a social advocacy piece designed to communicate a message of environmental sustainability. The composition combines illustrative elements with structured typography to create a clear and impactful visual narrative.</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 8;" data-index="7" onclick="openPortfolio(7)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685348721_1292478303074022_8510652161534158108_n.jpg" alt="Module 9">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 9: Photo Narrative</h3>
+                    <p class="portfolio-desc">3-image visual storytelling sequence</p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 9;" data-index="8" onclick="openPortfolio(8)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684099777_809103935299213_3919120531360660975_n.png" alt="Module 10">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 10: IT Infographic</h3>
+                    <p class="portfolio-desc"i>This is a comprehensive educational tool designed to simplify complex cybersecurity concepts for a general audience. The layout combines data visualization, process mapping, and instructional design to deliver a high-impact awareness message. </p>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in-up stagger" style="--order: 10;" data-index="9" onclick="openPortfolio(9)">
+                <img src="https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685367027_27130286499901618_3872193598950603231_n.jpg" alt="Module 11">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Module 11: Final Project</h3>
+                    <p class="portfolio-desc">This is internet meme format to communicate the emotional states associated with an academic calendar. It serves as an exploration of how minimalist visual language can convey complex relatable experiences through humor and cultural shorthand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Portfolio Data - FIXED TO 10 MODULES (M6 covers both 6-7)
+        const portfolioData = [
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/690896744_819720047459885_4883597302427058591_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/681365056_2919613948376457_3466784727761617494_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684740659_2207767593094618_4495315289136649674_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684432733_927870783399099_5901408210702285529_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685145494_1395213772641847_7971740303800104267_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685704681_1557790366066180_3191082616446860079_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684871061_1259178316378732_6710282161475822807_n.png", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685348721_1292478303074022_8510652161534158108_n.jpg", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/684099777_809103935299213_3919120531360660975_n.png", },
+            { img: "https://uploads.onecompiler.io/44dxu9vpk/44ngpmxp6/685367027_27130286499901618_3872193598950603231_n.jpg", }
+        ];
+
+        let currentPortfolioIndex = 0;
+
+        // Navigation Toggle
+        function toggleNav() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // NEW: Table of Contents Scroll Function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Portfolio Lightbox Functions
+        function openPortfolio(index) {
+            currentPortfolioIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            const data = portfolioData[currentPortfolioIndex];
+            document.getElementById('lightbox-img').src = data.img;
+            document.getElementById('lightbox-img').alt = data.title;
+            document.getElementById('lightbox-title').textContent = data.title;
+            document.getElementById('lightbox-desc').textContent = data.desc;
+        }
+
+        function nextPortfolio() {
+            currentPortfolioIndex = (currentPortfolioIndex + 1) % portfolioData.length;
+            updateLightbox();
+        }
+
+        function prevPortfolio() {
+            currentPortfolioIndex = (currentPortfolioIndex - 1 + portfolioData.length) % portfolioData.length;
+            updateLightbox();
+        }
+
+        // Close nav when clicking link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Close lightbox on outside click
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    nextPortfolio();
+                } else if (e.key === 'ArrowLeft') {
+                    prevPortfolio();
+                }
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
